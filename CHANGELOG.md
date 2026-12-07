@@ -8,6 +8,7 @@ All notable user-visible and operator-visible changes are recorded here. This fi
 
 - Go toolchain 1.26.10 → 1.26.11 (`go.mod` `toolchain`, CI and release `GO_VERSION`, Dockerfile `golang:1.26.11-alpine`, and the current pin in `docs/11-deployment.md`, `docs/14-release-engineering.md`, `docs/22-web-ui.md`, and `docs/implementation-design.md`); go1.26.11 includes security fixes to cgo, the go command, the compiler, the linker and net/http.
 - CI workflows: `actions/setup-go` v7.0.0 → v7.1.0 (SHA-pinned; Dependabot #76).
+- Web runtime dependency `react-router` 7.18.2 → 7.18.7 (`web/package.json`, `web/package-lock.json`; exact pin kept, no `react-router-dom`), fixing GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj and GHSA-x8j4-g9rr-8j87 (high; they failed the CI `npm audit --audit-level=high` step) plus GHSA-mjj8-rxh9-q8f5, GHSA-7m2v-44vx-v55w and GHSA-8wpx-2pj4-ggvx (moderate). The router is bundled into the console build; the committed embed stub `internal/web/dist/index.html` is unchanged. The lockfile also records `@types/react` as an optional peer of `react-router` (`@types/react` and `csstype` become `devOptional`).
 
 ## v1.5.1 — 2026-10-26
 
