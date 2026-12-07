@@ -8,6 +8,7 @@ All notable user-visible and operator-visible changes are recorded here. This fi
 
 - Go toolchain 1.26.10 → 1.26.11 (`go.mod` `toolchain`, CI and release `GO_VERSION`, Dockerfile `golang:1.26.11-alpine`, and the current pin in `docs/11-deployment.md`, `docs/14-release-engineering.md`, `docs/22-web-ui.md`, and `docs/implementation-design.md`); go1.26.11 includes security fixes to cgo, the go command, the compiler, the linker and net/http.
 - CI workflows: `actions/setup-go` v7.0.0 → v7.1.0 (SHA-pinned; Dependabot #76).
+- Direct dependency `github.com/modelcontextprotocol/go-sdk` 1.8.0 → 1.9.0 (Dependabot #79); `SDKVersion` in `internal/control/mcp/server.go` and the generated MCP manifest `api/mcp/v1.json` (`sdkVersion`) move v1.8.0 → v1.9.0, and the live pins in `docs/07-mcp-api.md` and `docs/21-standards-and-references.md` follow. No MCP tool, REST path, or schema change; the existing MCP test suite passes unchanged on 1.9.0 (no `Mcp-Name` workaround needed).
 
 ## v1.5.1 — 2026-10-26
 
