@@ -6,9 +6,18 @@ All notable user-visible and operator-visible changes are recorded here. This fi
 
 ### Changed
 
-- Go toolchain 1.26.10 → 1.26.11 (`go.mod` `toolchain`, CI and release `GO_VERSION`, Dockerfile `golang:1.26.11-alpine`, and the current pin in `docs/11-deployment.md`, `docs/14-release-engineering.md`, `docs/22-web-ui.md`, and `docs/implementation-design.md`); go1.26.11 includes security fixes to cgo, the go command, the compiler, the linker and net/http.
-- CI workflows: `actions/setup-go` v7.0.0 → v7.1.0 (SHA-pinned; Dependabot #76).
 - Direct dependency `github.com/miekg/dns` 1.1.73 → 1.1.74 (Dependabot #78); indirect `golang.org/x/net` v0.60.0 → v0.63.0, `golang.org/x/sync` v0.22.0 → v0.23.0, `golang.org/x/sys` v0.48.0 → v0.50.0. Live pins updated in `docs/01-architecture.md` and `docs/21-standards-and-references.md`.
+
+## v1.5.2 — 2026-12-07
+
+Curated notes: [docs/releases/v1.5.2.md](https://github.com/hilather/go-lab-dns/blob/v1.5.2/docs/releases/v1.5.2.md). Go toolchain 1.26.11, actions/setup-go 7.1.0, the operator-console `react-router` 7.18.7 security fix, and a CI pipefail fix for `make | tee` test steps ([#75](https://github.com/hilather/go-lab-dns/pull/75), [#76](https://github.com/hilather/go-lab-dns/pull/76), [#80](https://github.com/hilather/go-lab-dns/pull/80), [#81](https://github.com/hilather/go-lab-dns/pull/81)); no DNS, chaos, API or configuration change.
+
+### Changed
+
+- Go toolchain 1.26.10 → 1.26.11 (`go.mod` `toolchain`, CI and release `GO_VERSION`, Dockerfile `golang:1.26.11-alpine`, and the current pin in `docs/11-deployment.md`, `docs/14-release-engineering.md`, `docs/22-web-ui.md`, and `docs/implementation-design.md`); go1.26.11 includes security fixes to cgo, the go command, the compiler, the linker and net/http ([#75](https://github.com/hilather/go-lab-dns/pull/75)).
+- CI and Release workflows: `actions/setup-go` v7.0.0 → v7.1.0 (SHA-pinned; Dependabot [#76](https://github.com/hilather/go-lab-dns/pull/76)).
+- Web runtime dependency `react-router` 7.18.2 → 7.18.7 (`web/package.json`, `web/package-lock.json`; exact pin kept, no `react-router-dom`), fixing GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj and GHSA-x8j4-g9rr-8j87 (high; they failed the CI `npm audit --audit-level=high` step) plus GHSA-mjj8-rxh9-q8f5, GHSA-7m2v-44vx-v55w and GHSA-8wpx-2pj4-ggvx (moderate). The router is bundled into the console build; the committed embed stub `internal/web/dist/index.html` is unchanged. The lockfile also records `@types/react` as an optional peer of `react-router` (`@types/react` and `csstype` become `devOptional`) ([#80](https://github.com/hilather/go-lab-dns/pull/80)).
+- CI workflows: the `unit`, `race`, `fuzz-smoke`, `parity` and `config-compat` steps pipe `make` into `tee`. GitHub runs a step with no `shell` as `bash -e {0}` (no pipefail), so a failing `make` was reported as success: pull request #79 showed `--- FAIL: TestVerifyGeneratedClean` in the `unit` and `race` logs while both jobs concluded success. These steps now set `shell: bash -eo pipefail {0}`, and `scripts/checktargets` (`TestWorkflowTeePipesRunUnderPipefail`) fails if a workflow step pipes into `tee` without pipefail. No product code or behavior change. Hardening record: `docs/ci-failure-hardening/2026-12-07-tee-without-pipefail.md` ([#81](https://github.com/hilather/go-lab-dns/pull/81)).
 
 ## v1.5.1 — 2026-10-26
 

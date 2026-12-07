@@ -7,6 +7,7 @@ Last reviewed: 2026-08-19 (required CI job `web`; Node 22.14.0)
 Last reviewed: 2026-08-16 (GA-001 1.0.0-rc.1 candidate; Actions SHA pins)
 
 Last reviewed: 2026-10-03 (exact-SHA/current-run CI gate and web/dependency changelog coverage)
+Last reviewed: 2026-12-07 (CI steps that pipe test output through `tee` run under pipefail)
 
 ## Goals
 
@@ -46,6 +47,8 @@ make test-config-compat
 make web-test
 make web-build
 ```
+
+A CI step that pipes a required check into `tee` (for example `make test | tee unit.log`) must run under pipefail. GitHub runs a step whose `shell` is omitted as `bash -e {0}`, which has no pipefail: the pipeline then returns tee's status and a failing `make` would not fail the job. Set `shell: bash -eo pipefail {0}` (or an explicit `shell: bash`, which GitHub expands to `bash --noprofile --norc -eo pipefail {0}`) on the step, or start its script with `set -euo pipefail`. `scripts/checktargets` (`TestWorkflowTeePipesRunUnderPipefail`) fails when a workflow step pipes into `tee` without pipefail. Record: `docs/ci-failure-hardening/2026-12-07-tee-without-pipefail.md`.
 
 `make web-test` is Vitest only and fails closed if Node is missing. `make web-build` writes `web/dist` only and must not dirty `internal/web/dist/index.html`. `make test-integration` runs the short PERF-001 suite (`internal/interop`, `internal/perf`, `benches`; default soak 2s). It is **not** a required GitHub job; local and `test-integration` remain fail-closed with no bypass.
 
