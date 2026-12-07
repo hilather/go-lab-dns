@@ -123,6 +123,7 @@ See [tasks/README.md](../tasks/README.md) and the [program board](../tasks/00-pr
 | [releases/v1.5.0.md](releases/v1.5.0.md) | 1.5.0 notes (bearer default; loopback needs a bearer; `sha256:` revision change; overflow SERVFAIL) |
 | [releases/acceptance-evidence.md](releases/acceptance-evidence.md) | Acceptance index |
 | [ci-failure-hardening/2026-08-15-cli-help-not-generated.md](ci-failure-hardening/2026-08-15-cli-help-not-generated.md) | CI hardening note |
+| [ci-failure-hardening/2026-12-07-tee-without-pipefail.md](ci-failure-hardening/2026-12-07-tee-without-pipefail.md) | CI hardening note (`make \| tee` steps run under pipefail) |
 | [../api/openapi/v1.json](../api/openapi/v1.json) | OpenAPI 3.1 |
 | [../api/mcp/v1.json](../api/mcp/v1.json) | MCP manifest |
 | [../api/capabilities/v1.json](../api/capabilities/v1.json) | Capability registry |
