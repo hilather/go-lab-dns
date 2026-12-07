@@ -4,6 +4,10 @@ All notable user-visible and operator-visible changes are recorded here. This fi
 
 ## Unreleased
 
+### Changed
+
+- CI workflows: `actions/setup-node` v7.1.0 → v7.2.0 (SHA-pinned; Dependabot #77).
+
 ## v1.5.2 — 2026-12-07
 
 Curated notes: [docs/releases/v1.5.2.md](https://github.com/hilather/go-lab-dns/blob/v1.5.2/docs/releases/v1.5.2.md). Go toolchain 1.26.11, actions/setup-go 7.1.0, the operator-console `react-router` 7.18.7 security fix, and a CI pipefail fix for `make | tee` test steps ([#75](https://github.com/hilather/go-lab-dns/pull/75), [#76](https://github.com/hilather/go-lab-dns/pull/76), [#80](https://github.com/hilather/go-lab-dns/pull/80), [#81](https://github.com/hilather/go-lab-dns/pull/81)); no DNS, chaos, API or configuration change.
