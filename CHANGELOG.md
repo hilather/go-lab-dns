@@ -8,6 +8,7 @@ All notable user-visible and operator-visible changes are recorded here. This fi
 
 - Go toolchain 1.26.10 → 1.26.11 (`go.mod` `toolchain`, CI and release `GO_VERSION`, Dockerfile `golang:1.26.11-alpine`, and the current pin in `docs/11-deployment.md`, `docs/14-release-engineering.md`, `docs/22-web-ui.md`, and `docs/implementation-design.md`); go1.26.11 includes security fixes to cgo, the go command, the compiler, the linker and net/http.
 - CI workflows: `actions/setup-go` v7.0.0 → v7.1.0 (SHA-pinned; Dependabot #76).
+- Direct dependency `github.com/miekg/dns` 1.1.73 → 1.1.74 (Dependabot #78); indirect `golang.org/x/net` v0.60.0 → v0.63.0, `golang.org/x/sync` v0.22.0 → v0.23.0, `golang.org/x/sys` v0.48.0 → v0.50.0. Live pins updated in `docs/01-architecture.md` and `docs/21-standards-and-references.md`.
 
 ## v1.5.1 — 2026-10-26
 
