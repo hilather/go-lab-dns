@@ -192,7 +192,7 @@ The chaos engine receives a structured resolution context and cannot access mana
 
 ## DNS wire adapter and listeners
 
-`internal/dnswire` is the only package that may import `github.com/miekg/dns` (pinned at **v1.1.73**). It converts wire bytes to `model.Query` plus a package-local `Request` (ID, opcode, EDNS) and encodes `model.Result` back to octets. Library types never appear in `dnsserver` or later packages.
+`internal/dnswire` is the only package that may import `github.com/miekg/dns` (pinned at **v1.1.74**). It converts wire bytes to `model.Query` plus a package-local `Request` (ID, opcode, EDNS) and encodes `model.Result` back to octets. Library types never appear in `dnsserver` or later packages.
 
 `internal/dnsserver` binds UDP and TCP, applies admission, calls `Handler.ServeDNS`, and applies the returned `TransportHint`. It does not import snapshot, resolver, forwarder, or chaos.
 
