@@ -173,14 +173,24 @@ func New(cfg Config) (*Server, error) {
 
 	s.http = sdk.NewStreamableHTTPHandler(func(*http.Request) *sdk.Server {
 		return s.sdk
-	}, &sdk.StreamableHTTPOptions{
+	}, streamableHTTPOptions(logger, maxBody))
+	return s, nil
+}
+
+// streamableHTTPOptions builds the SDK Streamable HTTP options.
+//
+// StreamKeepAlive is disabled (-1) to keep go-sdk 1.8 behavior: go-sdk 1.9.0
+// treats 0 as a 30s keepalive, which can write an SSE comment after idle so a
+// later protocol-level error is sent with HTTP 200 instead of its own status.
+func streamableHTTPOptions(logger *slog.Logger, maxBody int64) *sdk.StreamableHTTPOptions {
+	return &sdk.StreamableHTTPOptions{
 		// 2026-07-28 Streamable HTTP is accepted only when Stateless is true.
 		Stateless:                    true,
 		Logger:                       logger,
 		MaxRequestBodyBytes:          maxBody,
 		PropagateRequestCancellation: true,
-	})
-	return s, nil
+		StreamKeepAlive:              -1,
+	}
 }
 
 // Handler returns the Streamable HTTP adapter. Mount it at /mcp.

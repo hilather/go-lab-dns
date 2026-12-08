@@ -9,6 +9,7 @@ All notable user-visible and operator-visible changes are recorded here. This fi
 - CI workflows: `actions/setup-node` v7.1.0 → v7.2.0 (SHA-pinned; Dependabot #77).
 - Direct dependency `github.com/miekg/dns` 1.1.73 → 1.1.74 (Dependabot #78); indirect `golang.org/x/net` v0.60.0 → v0.63.0, `golang.org/x/sync` v0.22.0 → v0.23.0, `golang.org/x/sys` v0.48.0 → v0.50.0. Live pins updated in `docs/01-architecture.md` and `docs/21-standards-and-references.md`.
 - Direct dependency `github.com/modelcontextprotocol/go-sdk` 1.8.0 → 1.9.0 (Dependabot #79); `SDKVersion` in `internal/control/mcp/server.go` and the generated MCP manifest `api/mcp/v1.json` (`sdkVersion`) move v1.8.0 → v1.9.0, and the live pins in `docs/07-mcp-api.md` and `docs/21-standards-and-references.md` follow. No MCP tool, REST path, or schema change; the existing MCP test suite passes unchanged on 1.9.0 (no `Mcp-Name` workaround needed).
+- MCP Streamable HTTP: disable the go-sdk 1.9.0 SSE keep-alive (`StreamKeepAlive: -1` in `internal/control/mcp/server.go`) to keep go-sdk 1.8 behavior. go-sdk 1.9.0 treats an unset (0) value as a 30s keep-alive, which can write an SSE comment after idle so that a later protocol-level error is delivered with HTTP 200 instead of its own status. Pinned by `TestStreamKeepAliveDisabled` (checks the options builder).
 
 ## v1.5.2 — 2026-12-07
 
